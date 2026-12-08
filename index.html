@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thai Electrical Design Tools — เครื่องมือคำนวณออกแบบไฟฟ้า (วสท. 2564)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --aqua: #85CED1;
+      --aqua-soft: #EEF8F8;
+      --aqua-border: #BFE6E8;
+      --teal: #136F78;
+      --teal-hover: #0E555C;
+      --navy: #0F2430;
+      --bg: #F8FAFB;
+    }
+    body {
+      font-family: 'IBM Plex Sans Thai', 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--navy);
+    }
+    .font-mono-num {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .aqua-badge {
+      background-color: var(--aqua);
+      color: var(--navy);
+    }
+    .aqua-tint {
+      background-color: var(--aqua-soft);
+      border-color: var(--aqua-border);
+    }
+    .btn-teal {
+      background-color: var(--aqua);
+      color: var(--navy);
+      border-color: #64B8BC;
+    }
+    .btn-teal:hover {
+      background-color: #6FC2C6;
+    }
+    @media print {
+      header, #directory-view, #search-section, .no-print, #workflow-chain, #faq-section {
+        display: none !important;
+      }
+      #calculator-view {
+        display: block !important;
+      }
+      body {
+        background: #FFFFFF !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+
+  <!-- Top Navbar -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <button id="nav-home-btn" class="flex items-center gap-2.5 text-left group">
+        <div class="w-9 h-9 rounded-lg flex items-center justify-center font-bold text-sm shadow-sm" style="background-color: #85CED1; color: #0F2430;">
+          <i data-lucide="zap" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <div class="font-bold text-base sm:text-lg leading-tight text-[#0F2430] group-hover:text-[#136F78] transition-colors">
+            Thai Electrical Tools
+          </div>
+          <div class="text-xs text-slate-500 leading-tight">อ้างอิงมาตรฐาน วสท. 2564 (230/400V)</div>
+        </div>
+      </button>
+
+      <div class="flex items-center gap-2">
+        <span class="hidden md:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold aqua-badge">
+          <span class="w-2 h-2 rounded-full bg-[#0F2430]"></span>
+          Pantone 14-4812 Aqua Splash
+        </span>
+        <button id="nav-all-tools-btn" class="px-3.5 py-2 rounded-lg text-sm font-semibold text-[#136F78] hover:bg-[#EEF8F8] transition-colors flex items-center gap-1.5">
+          <i data-lucide="layout-grid" class="w-4 h-4"></i>
+          <span>เครื่องมือทั้งหมด</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1">
+
+    <!-- DIRECTORY VIEW (#tools) -->
+    <section id="directory-view">
+      <!-- Hero + Global Search -->
+      <div class="relative overflow-hidden border-b-2 border-[#6BC0C4]" style="background: linear-gradient(135deg, #85CED1 0%, #9EDADD 60%, #BCE8EA 100%);">
+        <div class="absolute inset-0 opacity-35 pointer-events-none" style="background: radial-gradient(circle at 85% 20%, #FFFFFF 0%, transparent 55%);"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-14 relative z-10">
+          <div class="max-w-3xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold mb-4 bg-[#0F2430] text-[#85CED1] shadow-sm">
+              <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+              <span>มาตรฐานการติดตั้งทางไฟฟ้าสำหรับประเทศไทย พ.ศ. 2564 (วสท. 2564)</span>
+            </div>
+            <h1 class="text-2xl sm:text-4xl font-bold text-[#0F2430] tracking-tight leading-snug mb-3">
+              เครื่องมือคำนวณออกแบบระบบไฟฟ้าแรงต่ำ
+            </h1>
+            <p class="text-[#163844] font-medium text-sm sm:text-base mb-6 leading-relaxed">
+              คำนวณขนาดสายไฟฟ้า แรงดันตก เมนเบรกเกอร์ กฟน./กฟภ. ท่อร้อยสาย สายดิน และโหลดมอเตอร์แบบ Real-time พร้อมอ้างอิงเลขข้อและตาราง วสท. 2564 ทุกขั้นตอน
+            </p>
+
+            <!-- Search Bar -->
+            <div class="relative">
+              <i data-lucide="search" class="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+              <input
+                id="global-search"
+                type="text"
+                placeholder="ค้นหาเครื่องมือ... เช่น แรงดันตก, ตาราง 5-20, สายดิน, กฟน., มอเตอร์, 3-4"
+                class="w-full pl-12 pr-24 py-3.5 rounded-xl bg-white text-[#0F2430] placeholder-slate-400 text-sm sm:text-base shadow-lg border-2 border-transparent focus:border-[#0F2430] focus:outline-none"
+              />
+              <button id="clear-search-btn" class="hidden absolute right-3 top-1/2 -translate-y-1/2 px-2.5 py-1 text-xs font-medium rounded-md bg-slate-100 hover:bg-slate-200 text-slate-600">
+                ล้างคำค้น
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category Filter Pills & Grid -->
+      <div id="tools" class="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-bold text-[#0F2430]">เครื่องมือทั้งหมด แบ่งตามหมวดหมู่</h2>
+            <p id="tool-count-label" class="text-sm text-slate-500 mt-0.5">ทั้งหมด 12 เครื่องมือ ครอบคลุม 6 หมวดหมู่งานออกแบบ</p>
+          </div>
+          <div id="category-pills" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- Empty Search State -->
+        <div id="empty-search-state" class="hidden text-center py-14 bg-white rounded-2xl border border-slate-200">
+          <i data-lucide="search-x" class="w-10 h-10 text-slate-400 mx-auto mb-3"></i>
+          <h3 class="font-semibold text-lg text-[#0F2430]">ไม่พบเครื่องมือที่ตรงกับคำค้นหา</h3>
+          <p class="text-sm text-slate-500 mt-1 mb-4">ลองค้นด้วยคำสั้นๆ เช่น "สายไฟ", "แรงดันตก", "กฟภ.", หรือ "ตาราง 4-2"</p>
+          <button id="reset-filter-btn" class="px-4 py-2 rounded-lg text-sm font-semibold btn-teal">แสดงเครื่องมือทั้งหมด</button>
+        </div>
+
+        <!-- Grouped Categories Container -->
+        <div id="categories-container" class="space-y-8"></div>
+      </div>
+    </section>
+
+    <!-- CALCULATOR VIEW -->
+    <section id="calculator-view" class="hidden max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+      <!-- Breadcrumb -->
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-5 no-print">
+        <button id="back-to-tools-btn" class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#136F78] hover:text-[#0E555C]">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i>
+          <span>กลับไปหน้ารวมเครื่องมือ</span>
+        </button>
+        <div id="calc-breadcrumb" class="text-xs sm:text-sm text-slate-500"></div>
+      </div>
+
+      <!-- Calculator Header -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 mb-6 shadow-sm">
+        <div class="flex flex-wrap items-start justify-between gap-4">
+          <div class="max-w-3xl">
+            <div class="flex flex-wrap items-center gap-2 mb-2.5">
+              <span id="calc-category-tag" class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-slate-100 text-slate-700"></span>
+              <span id="calc-std-badge" class="px-3 py-0.5 rounded-full text-xs font-semibold aqua-badge"></span>
+            </div>
+            <h1 id="calc-title" class="text-xl sm:text-2xl font-bold text-[#0F2430]"></h1>
+            <p id="calc-desc" class="text-sm text-slate-600 mt-1.5 leading-relaxed"></p>
+          </div>
+          <!-- Action Toolbar -->
+          <div class="flex flex-wrap items-center gap-2 no-print">
+            <button id="btn-copy-result" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-slate-200 bg-white hover:bg-[#EEF8F8] text-[#0F2430] flex items-center gap-1.5 transition-colors">
+              <i data-lucide="copy" class="w-4 h-4 text-[#136F78]"></i>
+              <span>คัดลอกผลลัพธ์</span>
+            </button>
+            <button id="btn-print-pdf" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-slate-200 bg-white hover:bg-[#EEF8F8] text-[#0F2430] flex items-center gap-1.5 transition-colors">
+              <i data-lucide="printer" class="w-4 h-4 text-[#136F78]"></i>
+              <span>พิมพ์ / PDF</span>
+            </button>
+            <button id="btn-embed" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-slate-200 bg-white hover:bg-[#EEF8F8] text-[#0F2430] flex items-center gap-1.5 transition-colors">
+              <i data-lucide="code-2" class="w-4 h-4 text-[#136F78]"></i>
+              <span>Embed</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main 2-Column Calculator Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8">
+        <!-- Left: Mode & Inputs -->
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+          <div id="mode-selector-wrap" class="mb-5 hidden">
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">โหมดการคำนวณ</label>
+            <div id="mode-buttons" class="grid grid-cols-2 sm:flex sm:flex-wrap gap-2"></div>
+          </div>
+
+          <h2 class="text-base font-bold text-[#0F2430] mb-4 flex items-center gap-2">
+            <i data-lucide="sliders-horizontal" class="w-4 h-4 text-[#136F78]"></i>
+            <span>ข้อมูลนำเข้า (Input Parameters)</span>
+          </h2>
+
+          <div id="calc-inputs" class="space-y-4"></div>
+
+          <div id="validation-banner" class="hidden mt-4 p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs sm:text-sm flex items-start gap-2">
+            <i data-lucide="alert-triangle" class="w-4 h-4 shrink-0 mt-0.5"></i>
+            <span id="validation-msg"></span>
+          </div>
+        </div>
+
+        <!-- Right: Primary Result Card + Intermediate Metrics -->
+        <div class="lg:col-span-7 space-y-5">
+          <div id="primary-result-card" class="rounded-2xl border-2 border-[#85CED1] p-5 sm:p-6 shadow-sm bg-[#EBF7F8]">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-semibold uppercase tracking-wider text-[#136F78]">ผลลัพธ์หลัก (Primary Result)</span>
+              <span id="result-status-pill" class="px-3 py-1 rounded-full text-xs font-bold"></span>
+            </div>
+            <div id="primary-result-value" class="text-2xl sm:text-4xl font-bold text-[#0F2430] font-mono-num tracking-tight"></div>
+            <p id="primary-result-sub" class="text-sm text-slate-700 mt-1.5 leading-relaxed"></p>
+            <div id="result-extra-visual" class="mt-4"></div>
+          </div>
+
+          <!-- Intermediate Metrics -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+            <h3 class="text-sm font-bold text-[#0F2430] mb-3.5 flex items-center gap-2">
+              <i data-lucide="bar-chart-3" class="w-4 h-4 text-[#136F78]"></i>
+              <span>ค่ากลางและตัวแปรตรวจสอบ (Intermediate Metrics)</span>
+            </h3>
+            <div id="intermediate-metrics" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Formula, Worked Example, Workflow Chaining & Warnings -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+        <!-- Formula & Symbols -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+          <h3 class="text-base font-bold text-[#0F2430] mb-3 flex items-center gap-2">
+            <i data-lucide="sigma" class="w-4 h-4 text-[#136F78]"></i>
+            <span>สมการและนิยามตัวแปร</span>
+          </h3>
+          <div id="formula-box" class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 font-mono-num text-xs sm:text-sm text-[#0F2430] mb-3 overflow-x-auto"></div>
+          <ul id="symbols-list" class="space-y-1.5 text-xs sm:text-sm text-slate-600"></ul>
+        </div>
+
+        <!-- Worked Example -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+          <h3 class="text-base font-bold text-[#0F2430] mb-3 flex items-center gap-2">
+            <i data-lucide="book-open-check" class="w-4 h-4 text-[#136F78]"></i>
+            <span>ตัวอย่างการคำนวณ (Worked Example)</span>
+          </h3>
+          <p id="example-desc" class="text-xs sm:text-sm text-slate-600 mb-3"></p>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs sm:text-sm border-collapse">
+              <thead>
+                <tr class="bg-[#EEF8F8] text-[#0F2430]">
+                  <th class="text-left p-2 border border-[#BFE6E8] font-semibold">รายการ</th>
+                  <th class="text-right p-2 border border-[#BFE6E8] font-semibold">ค่าตัวอย่าง</th>
+                </tr>
+              </thead>
+              <tbody id="example-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Workflow Chaining -->
+      <div id="workflow-chain" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm mb-6 no-print">
+        <h3 class="text-base font-bold text-[#0F2430] mb-1 flex items-center gap-2">
+          <i data-lucide="git-branch" class="w-4 h-4 text-[#136F78]"></i>
+          <span>ขั้นตอนออกแบบถัดไป (Next Workflow Calculators)</span>
+        </h3>
+        <p class="text-xs sm:text-sm text-slate-500 mb-4">เลือกเครื่องมือที่เกี่ยวข้องเพื่อตรวจสอบลำดับถัดไปตามมาตรฐาน วสท. 2564</p>
+        <div id="related-tools-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+      </div>
+
+      <!-- Assumptions & Disclaimer -->
+      <div id="faq-section" class="bg-amber-50/70 rounded-2xl border border-amber-200 p-5 sm:p-6">
+        <h3 class="text-sm font-bold text-amber-900 mb-2 flex items-center gap-2">
+          <i data-lucide="info" class="w-4 h-4 text-amber-700"></i>
+          <span>ข้อสมมติฐานและข้อจำกัดทางวิศวกรรม</span>
+        </h3>
+        <ul id="assumptions-list" class="list-disc pl-5 space-y-1 text-xs sm:text-sm text-amber-900/90 mb-3"></ul>
+        <p class="text-xs text-amber-800 font-medium border-t border-amber-200/80 pt-2.5">
+          คำเตือนมาตรฐาน: ผลลัพธ์ใช้สำหรับการประเมินเบื้องต้นทางวิศวกรรมเท่านั้น ผู้ออกแบบต้องตรวจสอบร่วมกับข้อกำหนดล่าสุดของ วสท. 2564 และข้อมูลจำเพาะของผู้ผลิตบริภัณฑ์จริงก่อนก่อสร้าง
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 mt-12 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+      <div>Thai Electrical Design Tools • อ้างอิงมาตรฐานการติดตั้งทางไฟฟ้าสำหรับประเทศไทย พ.ศ. 2564 (วสท. 2564)</div>
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-3 h-3 rounded-full" style="background-color: #85CED1;"></span>
+        <span>Aqua Splash (#85CED1) UI Theme</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Embed Modal -->
+  <div id="embed-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl border border-slate-200">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-bold text-lg text-[#0F2430]">ฝังเครื่องมือนี้บนเว็บไซต์ (Embed)</h3>
+        <button id="close-embed-btn" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <p class="text-xs sm:text-sm text-slate-600 mb-3">คัดลอกโค้ด iframe ด้านล่างเพื่อนำไปวางในหน้าเว็บหรือระบบจัดการความรู้ของคุณ:</p>
+      <textarea id="embed-code-text" readonly rows="3" class="w-full p-3 rounded-xl bg-slate-50 border border-slate-200 font-mono-num text-xs text-[#0F2430] focus:outline-none"></textarea>
+      <div class="mt-4 flex justify-end gap-2">
+        <button id="copy-embed-btn" class="px-4 py-2 rounded-lg text-sm font-semibold btn-teal">คัดลอกโค้ด Embed</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-[#0F2430] text-white text-sm font-medium shadow-lg flex items-center gap-2">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-[#85CED1]"></i>
+    <span id="toast-msg"></span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. วสท. 2564 (EIT 2564) DATA TABLES
+    // =========================================================================
+    const EIT_DATA = {
+      // ตารางที่ 3-4 (กฟน.) & 3-5 (กฟภ.)
+      mainBreakersMEA: [
+        { phase: '1P', meter: '5(15) A', breaker: 16, minCu: 4, note: 'บ้านพักอาศัยขนาดเล็ก' },
+        { phase: '1P', meter: '15(45) A', breaker: 50, minCu: 10, note: 'บ้านพักอาศัยทั่วไป' },
+        { phase: '1P', meter: '30(100) A', breaker: 100, minCu: 35, note: 'บ้านขนาดกลาง-ใหญ่' },
+        { phase: '1P', meter: '50(150) A', breaker: 125, minCu: 50, note: 'โหลด 1 เฟสสูง' },
+        { phase: '3P', meter: '15(45) A', breaker: 50, minCu: 10, note: '3 เฟสขนาดเล็ก' },
+        { phase: '3P', meter: '30(100) A', breaker: 100, minCu: 35, note: 'อาคารพาณิชย์/บ้านใหญ่' },
+        { phase: '3P', meter: '50(150) A', breaker: 125, minCu: 50, note: 'อาคารขนาดกลาง' },
+        { phase: '3P', meter: '200 A (CT)', breaker: 200, minCu: 95, note: 'หรือเลือก CB 250 A (สาย ≥ 120 mm²)' },
+        { phase: '3P', meter: '200 A (CT)', breaker: 250, minCu: 120, note: 'พิกัดสูงสุดของมิเตอร์ 200 A' },
+        { phase: '3P', meter: '400 A (CT)', breaker: 300, minCu: 185, note: 'อาคารขนาดใหญ่' },
+        { phase: '3P', meter: '400 A (CT)', breaker: 400, minCu: 240, note: 'หรือเดินขนานสาย' },
+        { phase: '3P', meter: '400 A (CT)', breaker: 500, minCu: 300, note: 'แนะนำเดินสายขนาน 2 ชุด' }
+      ],
+      mainBreakersPEA: [
+        { phase: '1P', meter: '5(15) A', breaker: 16, minCu: 4, note: 'แรงดันอ้างอิง 220/380 V (กฟภ.)' },
+        { phase: '1P', meter: '15(45) A', breaker: 50, minCu: 10, note: 'บ้านพักอาศัยทั่วไป' },
+        { phase: '1P', meter: '30(100) A', breaker: 100, minCu: 35, note: 'บ้านขนาดกลาง-ใหญ่' },
+        { phase: '3P', meter: '15(45) A', breaker: 50, minCu: 10, note: '3 เฟสขนาดเล็ก' },
+        { phase: '3P', meter: '30(100) A', breaker: 100, minCu: 35, note: 'อาคารพาณิชย์/โรงงานเล็ก' },
+        { phase: '3P', meter: '200 A (CT)', breaker: 200, minCu: 95, note: 'มิเตอร์ประกอบ CT' },
+        { phase: '3P', meter: '400 A (CT)', breaker: 400, minCu: 240, note: 'มิเตอร์ประกอบ CT' }
+      ],
+      // พิกัดกระแสสายทองแดง 60227 IEC 01 (PVC 70°C) และ XLPE 90°C ในท่อร้อยสาย (กลุ่ม 2 อ้างอิง ตารางที่ 5-20 / 5-27 ที่ 40°C)
+      // รวมค่า mV/A/m โดยประมาณจากภาคผนวก ฐ. (ฐ.1-ฐ.4) และพื้นที่หน้าตัดรวมฉนวนโดยประมาณ (มม.²) สำหรับ 60227 IEC 01
+      cables: [
+        { size: 1.5, pvc1P: 15, pvc3P: 13.5, xlpe1P: 20, xlpe3P: 18, mv1P_pvc: 29, mv3P_pvc: 25, mv1P_xlpe: 31, mv3P_xlpe: 27, odAreaMm2: 9.6 },
+        { size: 2.5, pvc1P: 21, pvc3P: 18, xlpe1P: 27, xlpe3P: 24, mv1P_pvc: 18, mv3P_pvc: 15, mv1P_xlpe: 19, mv3P_xlpe: 16, odAreaMm2: 12.6 },
+        { size: 4, pvc1P: 28, pvc3P: 24, xlpe1P: 36, xlpe3P: 32, mv1P_pvc: 11, mv3P_pvc: 9.5, mv1P_xlpe: 12, mv3P_xlpe: 10, odAreaMm2: 16.6 },
+        { size: 6, pvc1P: 36, pvc3P: 31, xlpe1P: 46, xlpe3P: 41, mv1P_pvc: 7.3, mv3P_pvc: 6.4, mv1P_xlpe: 7.9, mv3P_xlpe: 6.8, odAreaMm2: 22.9 },
+        { size: 10, pvc1P: 50, pvc3P: 42, xlpe1P: 65, xlpe3P: 57, mv1P_pvc: 4.4, mv3P_pvc: 3.8, mv1P_xlpe: 4.7, mv3P_xlpe: 4.0, odAreaMm2: 36.3 },
+        { size: 16, pvc1P: 66, pvc3P: 56, xlpe1P: 87, xlpe3P: 76, mv1P_pvc: 2.8, mv3P_pvc: 2.4, mv1P_xlpe: 2.9, mv3P_xlpe: 2.5, odAreaMm2: 50.3 },
+        { size: 25, pvc1P: 88, pvc3P: 73, xlpe1P: 114, xlpe3P: 96, mv1P_pvc: 1.75, mv3P_pvc: 1.5, mv1P_xlpe: 1.9, mv3P_xlpe: 1.65, odAreaMm2: 78.5 },
+        { size: 35, pvc1P: 109, pvc3P: 89, xlpe1P: 141, xlpe3P: 119, mv1P_pvc: 1.25, mv3P_pvc: 1.1, mv1P_xlpe: 1.35, mv3P_xlpe: 1.15, odAreaMm2: 100.3 },
+        { size: 50, pvc1P: 131, pvc3P: 108, xlpe1P: 171, xlpe3P: 144, mv1P_pvc: 0.93, mv3P_pvc: 0.81, mv1P_xlpe: 0.99, mv3P_xlpe: 0.86, odAreaMm2: 132.7 },
+        { size: 70, pvc1P: 167, pvc3P: 136, xlpe1P: 217, xlpe3P: 184, mv1P_pvc: 0.65, mv3P_pvc: 0.57, mv1P_xlpe: 0.69, mv3P_xlpe: 0.60, odAreaMm2: 176.7 },
+        { size: 95, pvc1P: 202, pvc3P: 164, xlpe1P: 263, xlpe3P: 223, mv1P_pvc: 0.49, mv3P_pvc: 0.43, mv1P_xlpe: 0.52, mv3P_xlpe: 0.45, odAreaMm2: 229.7 },
+        { size: 120, pvc1P: 234, pvc3P: 188, xlpe1P: 304, xlpe3P: 259, mv1P_pvc: 0.41, mv3P_pvc: 0.35, mv1P_xlpe: 0.43, mv3P_xlpe: 0.37, odAreaMm2: 283.5 },
+        { size: 150, pvc1P: 267, pvc3P: 216, xlpe1P: 348, xlpe3P: 299, mv1P_pvc: 0.34, mv3P_pvc: 0.29, mv1P_xlpe: 0.36, mv3P_xlpe: 0.31, odAreaMm2: 346.4 },
+        { size: 185, pvc1P: 304, pvc3P: 245, xlpe1P: 397, xlpe3P: 341, mv1P_pvc: 0.29, mv3P_pvc: 0.25, mv1P_xlpe: 0.30, mv3P_xlpe: 0.26, odAreaMm2: 415.5 },
+        { size: 240, pvc1P: 356, pvc3P: 286, xlpe1P: 468, xlpe3P: 403, mv1P_pvc: 0.25, mv3P_pvc: 0.22, mv1P_xlpe: 0.26, mv3P_xlpe: 0.22, odAreaMm2: 530.9 },
+        { size: 300, pvc1P: 408, pvc3P: 328, xlpe1P: 538, xlpe3P: 464, mv1P_pvc: 0.22, mv3P_pvc: 0.19, mv1P_xlpe: 0.23, mv3P_xlpe: 0.20, odAreaMm2: 660.5 }
+      ],
+      // ตารางที่ 5-43: ตัวคูณอุณหภูมิอากาศ (อ้างอิง 40°C)
+      tempDerating: {
+        30: { pvc: 1.15, xlpe: 1.10 },
+        35: { pvc: 1.08, xlpe: 1.05 },
+        40: { pvc: 1.00, xlpe: 1.00 },
+        45: { pvc: 0.91, xlpe: 0.95 },
+        50: { pvc: 0.82, xlpe: 0.89 },
+        55: { pvc: 0.71, xlpe: 0.84 }
+      },
+      // ตารางที่ 5-8: ตัวคูณจำนวนกลุ่มวงจรในท่อร้อยสาย
+      groupDerating: { 1: 1.00, 2: 0.80, 3: 0.70, 4: 0.65, 5: 0.60, 6: 0.57, 7: 0.54, 8: 0.52, 9: 0.50 },
+      // ขนาดท่อมาตรฐาน (EMT พื้นที่ภายในโดยประมาณ มม.²)
+      conduits: [
+        { inch: '1/2"', mm: 15, innerAreaMm2: 196 },
+        { inch: '3/4"', mm: 20, innerAreaMm2: 346 },
+        { inch: '1"', mm: 25, innerAreaMm2: 547 },
+        { inch: '1-1/4"', mm: 32, innerAreaMm2: 962 },
+        { inch: '1-1/2"', mm: 40, innerAreaMm2: 1307 },
+        { inch: '2"', mm: 50, innerAreaMm2: 2156 },
+        { inch: '2-1/2"', mm: 65, innerAreaMm2: 3739 },
+        { inch: '3"', mm: 80, innerAreaMm2: 5345 },
+        { inch: '4"', mm: 100, innerAreaMm2: 8741 }
+      ],
+      // ตารางที่ 4-1: สายต่อหลักดิน (ทองแดง) ตามขนาดตัวนำประธาน
+      gecTable: [
+        { maxMain: 35, gec: 10 },
+        { maxMain: 50, gec: 16 },
+        { maxMain: 95, gec: 25 },
+        { maxMain: 185, gec: 35 },
+        { maxMain: 300, gec: 50 },
+        { maxMain: 500, gec: 70 },
+        { maxMain: 9999, gec: 95 }
+      ],
+      // ตารางที่ 4-2: สายดินบริภัณฑ์ (ทองแดง) ตามพิกัด OCPD
+      egcTable: [
+        { maxOcpd: 20, egc: 2.5, warn30m: true },
+        { maxOcpd: 40, egc: 4, warn30m: true },
+        { maxOcpd: 70, egc: 6, warn30m: false },
+        { maxOcpd: 100, egc: 10, warn30m: false },
+        { maxOcpd: 200, egc: 16, warn30m: false },
+        { maxOcpd: 400, egc: 25, warn30m: false },
+        { maxOcpd: 500, egc: 35, warn30m: false },
+        { maxOcpd: 800, egc: 50, warn30m: false },
+        { maxOcpd: 1000, egc: 70, warn30m: false },
+        { maxOcpd: 1250, egc: 95, warn30m: false },
+        { maxOcpd: 2000, egc: 120, warn30m: false },
+        { maxOcpd: 2500, egc: 185, warn30m: false },
+        { maxOcpd: 4000, egc: 240, warn30m: false },
+        { maxOcpd: 6000, egc: 400, warn30m: false }
+      ],
+      standardBreakers: [10, 16, 20, 25, 32, 40, 50, 63, 80, 100, 125, 160, 200, 250, 300, 400, 500, 630, 800, 1000]
+    };
+
+    const CATEGORIES = [
+      { id: 'fundamentals', name: '1. พื้นฐานไฟฟ้าและกำลังไฟฟ้า', icon: 'zap', desc: 'กฎของโอห์ม กำลังไฟฟ้า 1P/3P/DC และการแปลง kW ↔ HP' },
+      { id: 'loads', name: '2. โหลด เมนสวิตช์ และสายนิวทรัล', icon: 'gauge', desc: 'เมนเบรกเกอร์ กฟน./กฟภ. Demand Factor และสายนิวทรัล' },
+      { id: 'cables', name: '3. ขนาดสายไฟฟ้าและแรงดันตก', icon: 'cable', desc: 'เลือกขนาดสาย ตัวคูณปรับค่า และตรวจสอบแรงดันตก ≤ 5%' },
+      { id: 'conduits', name: '4. ท่อร้อยสาย กล่องต่อสาย และระยะห่าง', icon: 'box', desc: '% Fill ท่อ Pull Box ที่ว่างปฏิบัติงาน และรหัสสีสายไฟ' },
+      { id: 'grounding', name: '5. การต่อลงดินและป้องกันวงจร', icon: 'shield-alert', desc: 'สายต่อหลักดิน สายดินบริภัณฑ์ และเกณฑ์ Loop Impedance' },
+      { id: 'motors', name: '6. มอเตอร์ หม้อแปลง และคาปาซิเตอร์', icon: 'cpu', desc: 'สายป้อน/ป้องกันมอเตอร์ ระบายอากาศห้องหม้อแปลง และ PF' }
+    ];
+
+    // =========================================================================
+    // 2. CALCULATOR DEFINITIONS (12 COMPLETE TOOLS)
+    // =========================================================================
+    const CALCULATORS = [
+      {
+        id: 'power-ohms',
+        category: 'fundamentals',
+        title: 'คำนวณกำลังไฟฟ้าและกระแส (kW / kVA / Amps)',
+        shortDesc: 'คำนวณกระแสไฟฟ้าจากโหลด kW หรือ kVA สำหรับระบบ 1 เฟส (230V), 3 เฟส (400V) และ DC',
+        stdRef: 'วสท. 2564 ข้อ 1.92 (230/400 V)',
+        keywords: 'กำลังไฟฟ้า กฎของโอห์ม kw kva amp 230 400 220 380',
+        modes: [
+          { id: '3p', label: '3 เฟส (400 V)' },
+          { id: '1p', label: '1 เฟส (230 V)' },
+          { id: 'dc', label: 'กระแสตรง (DC)' }
+        ],
+        inputs: [
+          { id: 'powerKw', label: 'กำลังไฟฟ้าจริง (kW)', type: 'number', value: 15, step: 0.5, min: 0.01 },
+          { id: 'voltage', label: 'แรงดันไฟฟ้า (V)', type: 'number', value: 400, step: 10, min: 1 },
+          { id: 'pf', label: 'ตัวประกอบกำลัง (Power Factor)', type: 'number', value: 0.85, step: 0.01, min: 0.1, max: 1 }
+        ],
+        onModeChange: (mode, vals) => {
+          if (mode === '3p') vals.voltage = 400;
+          if (mode === '1p') vals.voltage = 230;
+          if (mode === 'dc') { vals.voltage = 48; vals.pf = 1; }
+        },
+        compute: (mode, v) => {
+          if (v.powerKw <= 0 || v.voltage <= 0 || v.pf <= 0 || v.pf > 1) {
+            return { error: 'กรุณากรอกกำลังไฟฟ้า > 0, แรงดัน > 0 และ Power Factor ระหว่าง 0.1 ถึง 1.0' };
+          }
+          const kva = mode === 'dc' ? v.powerKw : v.powerKw / v.pf;
+          const amps = mode === '3p'
+            ? (v.powerKw * 1000) / (Math.sqrt(3) * v.voltage * v.pf)
+            : (v.powerKw * 1000) / (v.voltage * (mode === 'dc' ? 1 : v.pf));
+          const recBreaker = EIT_DATA.standardBreakers.find(b => b >= amps * 1.25) || Math.ceil(amps * 1.25);
+          return {
+            status: 'pass',
+            statusText: 'คำนวณสำเร็จ',
+            primary: `${amps.toFixed(2)} A`,
+            sub: `โหลด ${v.powerKw} kW ที่แรงดัน ${v.voltage} V (PF = ${mode === 'dc' ? '1.00' : v.pf.toFixed(2)}) ใช้กระแสพิกัด ${amps.toFixed(2)} A`,
+            metrics: [
+              { label: 'กำลังปรากฏ (kVA)', value: `${kva.toFixed(2)} kVA` },
+              { label: 'กระแสออกแบบ 125%', value: `${(amps * 1.25).toFixed(2)} A` },
+              { label: 'เบรกเกอร์แนะนำเบื้องต้น', value: `${recBreaker} A` }
+            ]
+          };
+        },
+        formula: '3 เฟส: I = (kW × 1000) / (√3 × V × PF) | 1 เฟส: I = (kW × 1000) / (V × PF)',
+        symbols: ['I = กระแสไฟฟ้า (A)', 'kW = กำลังไฟฟ้าจริง (kW)', 'V = แรงดันระบุ 230/400 V ตามข้อ 1.92', 'PF = ตัวประกอบกำลัง (0.80–1.00)'],
+        example: { desc: 'โหลด 3 เฟส 15 kW, แรงดัน 400 V, PF = 0.85', rows: [['กำลังไฟฟ้า', '15 kW'], ['แรงดันระบบ', '400 V (3P)'], ['กระแสคำนวณ (I)', '25.47 A'], ['กำลังปรากฏ', '17.65 kVA']] },
+        nextTools: ['main-breaker', 'cable-sizing', 'voltage-drop'],
+        assumptions: ['ใช้แรงดันระบุประเทศไทย 230/400 V เป็นค่ามาตรฐานตาม วสท. 2564 ข้อ 1.92', 'หากคำนวณในเขต กฟภ. ที่ต้องการอ้างอิง 220/380 V สามารถปรับค่าแรงดันในช่อง Input ได้ทันที']
+      },
+
+      {
+        id: 'kw-hp',
+        category: 'fundamentals',
+        title: 'แปลงหน่วยมอเตอร์ kW ↔ HP และประเมินกระแส',
+        shortDesc: 'แปลงค่ากำลังกล (HP / kW) และประเมินกระแสพิกัดเต็ม (FLC) สำหรับมอเตอร์ 1 เฟสและ 3 เฟส',
+        stdRef: 'วสท. 2564 บทที่ 6 & ข้อ 1.92',
+        keywords: 'มอเตอร์ hp kw แรงม้า กิโลวัตต์ flc',
+        modes: [
+          { id: 'hp2kw', label: 'HP → kW' },
+          { id: 'kw2hp', label: 'kW → HP' }
+        ],
+        inputs: [
+          { id: 'inputVal', label: 'ค่ากำลังมอเตอร์ (HP หรือ kW)', type: 'number', value: 10, step: 0.5, min: 0.1 },
+          { id: 'phase', label: 'ระบบไฟฟ้า (1 เฟส=1, 3 เฟส=3)', type: 'select', value: '3', options: [{ value: '3', label: '3 เฟส 400 V' }, { value: '1', label: '1 เฟส 230 V' }] },
+          { id: 'eff', label: 'ประสิทธิภาพมอเตอร์ (%)', type: 'number', value: 88, step: 1, min: 50, max: 99 },
+          { id: 'pf', label: 'Power Factor', type: 'number', value: 0.85, step: 0.01, min: 0.5, max: 1 }
+        ],
+        compute: (mode, v) => {
+          if (v.inputVal <= 0 || v.eff <= 0 || v.eff > 100 || v.pf <= 0 || v.pf > 1) {
+            return { error: 'กรุณากรอกค่ากำลัง > 0, ประสิทธิภาพ 1–100% และ PF ≤ 1.0' };
+          }
+          const kw = mode === 'hp2kw' ? v.inputVal * 0.7457 : v.inputVal;
+          const hp = mode === 'hp2kw' ? v.inputVal : v.inputVal / 0.7457;
+          const volt = v.phase === '3' ? 400 : 230;
+          const pInKw = kw / (v.eff / 100);
+          const flc = v.phase === '3'
+            ? (pInKw * 1000) / (Math.sqrt(3) * volt * v.pf)
+            : (pInKw * 1000) / (volt * v.pf);
+          return {
+            status: 'pass',
+            statusText: 'แปลงหน่วยสำเร็จ',
+            primary: mode === 'hp2kw' ? `${kw.toFixed(2)} kW` : `${hp.toFixed(2)} HP`,
+            sub: `${hp.toFixed(2)} HP เทียบเท่า ${kw.toFixed(2)} kW (กำลังไฟฟ้าขาเข้า ${pInKw.toFixed(2)} kW)`,
+            metrics: [
+              { label: 'กระแส FLC โดยประมาณ', value: `${flc.toFixed(2)} A` },
+              { label: 'สายมอเตอร์ ≥ 125% FLC', value: `${(flc * 1.25).toFixed(2)} A` },
+              { label: 'แรงดันอ้างอิง', value: `${volt} V` }
+            ]
+          };
+        },
+        formula: '1 HP = 0.7457 kW | I_FLC = (kW / η × 1000) / (√3 × V × PF)',
+        symbols: ['HP = แรงม้าเชิงกล (Mechanical Horsepower)', 'η = ประสิทธิภาพมอเตอร์ (%)', 'FLC = Full Load Current (A)'],
+        example: { desc: 'มอเตอร์ 3 เฟส 10 HP, 400 V, Eff 88%, PF 0.85', rows: [['กำลังกล', '10 HP (7.46 kW)'], ['กำลังขาเข้า', '8.47 kW'], ['กระแส FLC ประมาณ', '14.39 A'], ['พิกัดสาย 125%', '17.99 A']] },
+        nextTools: ['motor-protection', 'cable-sizing', 'voltage-drop'],
+        assumptions: ['การออกแบบจริงตาม วสท. 2564 ต้องใช้ค่ากระแสจากป้ายมอเตอร์ (Nameplate) หรือตารางที่ 6-1/6-2 เป็นหลัก']
+      },
+
+      {
+        id: 'main-breaker',
+        category: 'loads',
+        title: 'เลือกมิเตอร์ เมนเบรกเกอร์ และตัวนำประธาน (กฟน. / กฟภ.)',
+        shortDesc: 'เทียบขนาดมิเตอร์ไฟฟ้า พิกัดเมนเซอร์กิตเบรกเกอร์ และสายทองแดงขั้นต่ำตามตาราง กฟน. และ กฟภ.',
+        stdRef: 'วสท. 2564 ตารางที่ 3-4 (กฟน.) & 3-5 (กฟภ.)',
+        keywords: 'เมนเบรกเกอร์ มิเตอร์ กฟน กฟภ ตาราง 3-4 3-5 ตัวนำประธาน mea pea',
+        modes: [
+          { id: 'mea', label: 'การไฟฟ้านครหลวง (กฟน.)' },
+          { id: 'pea', label: 'การไฟฟ้าส่วนภูมิภาค (กฟภ.)' }
+        ],
+        inputs: [
+          { id: 'phase', label: 'ระบบไฟฟ้า', type: 'select', value: '1P', options: [{ value: '1P', label: '1 เฟส (230/220 V)' }, { value: '3P', label: '3 เฟส (400/380 V)' }] },
+          { id: 'demandA', label: 'กระแสโหลดสูงสุดที่คำนวณได้ (A)', type: 'number', value: 42, step: 1, min: 1 }
+        ],
+        compute: (mode, v) => {
+          if (v.demandA <= 0) return { error: 'กระแสโหลดต้องมากกว่า 0 A' };
+          const table = mode === 'mea' ? EIT_DATA.mainBreakersMEA : EIT_DATA.mainBreakersPEA;
+          const filtered = table.filter(r => r.phase === v.phase);
+          const match = filtered.find(r => r.breaker >= v.demandA) || filtered[filtered.length - 1];
+          const isOver = v.demandA > filtered[filtered.length - 1].breaker;
+          return {
+            status: isOver ? 'warn' : 'pass',
+            statusText: isOver ? 'เกินพิกัดตารางแรงต่ำมาตรฐาน' : 'ตรงตามเกณฑ์การไฟฟ้า',
+            primary: `CB ${match.breaker} A • มิเตอร์ ${match.meter}`,
+            sub: `${mode === 'mea' ? 'กฟน. (ตารางที่ 3-4)' : 'กฟภ. (ตารางที่ 3-5)'}: แนะนำสายตัวนำประธานทองแดง ≥ ${match.minCu} mm² (${match.note})`,
+            metrics: [
+              { label: 'ขนาดมิเตอร์ที่แนะนำ', value: match.meter },
+              { label: 'พิกัดเมนเบรกเกอร์', value: `${match.breaker} A` },
+              { label: 'สายทองแดงขั้นต่ำ', value: `${match.minCu} mm²` }
+            ]
+          };
+        },
+        formula: 'I_breaker ≥ I_demand (เทียบตารางที่ 3-4 กฟน. / ตารางที่ 3-5 กฟภ.)',
+        symbols: ['I_demand = กระแสโหลดสูงสุดหลังคูณ Demand Factor (A)', 'สายตัวนำประธาน = สายทองแดงหุ้มฉนวน PVC (เช่น IEC 01 / NYY)'],
+        example: { desc: 'บ้านพักอาศัยในเขต กฟน. 1 เฟส กระแสโหลดสูงสุด 42 A', rows: [['กระแสโหลด', '42 A'], ['มิเตอร์ กฟน.', '15(45) A'], ['เมนเบรกเกอร์', '50 A'], ['สายตัวนำประธาน Cu', '10 mm²']] },
+        nextTools: ['grounding-size', 'cable-sizing', 'voltage-drop'],
+        assumptions: ['กฟน. ห้ามใช้สายอะลูมิเนียมเดินเข้าอาคารแรงต่ำ (ใช้ทองแดงเท่านั้น)', 'กรณีโหลดเกินพิกัดมิเตอร์ 400 A ต้องพิจารณาขอติดตั้งหม้อแปลงเฉพาะราย']
+      },
+
+      {
+        id: 'receptacle-demand',
+        category: 'loads',
+        title: 'คำนวณโหลดเต้ารับและ Demand Factor',
+        shortDesc: 'คำนวณ VA เต้ารับ (180 VA / 360 VA) และ Demand Factor สำหรับอาคารไม่ใช่ที่อยู่อาศัย',
+        stdRef: 'วสท. 2564 ข้อ 3.2 & ตารางที่ 3-2',
+        keywords: 'เต้ารับ demand factor 180 va 360 va ตาราง 3-2 โหลด',
+        modes: [
+          { id: 'non-dwelling', label: 'อาคารไม่ใช่ที่อยู่อาศัย (ตาราง 3-2)' },
+          { id: 'dwelling', label: 'ที่อยู่อาศัย (คิด 100%)' }
+        ],
+        inputs: [
+          { id: 'stdOutlets', label: 'จำนวนจุดเต้ารับ 1–3 ช่อง (180 VA/จุด)', type: 'number', value: 45, step: 1, min: 0 },
+          { id: 'quadOutlets', label: 'จำนวนจุดเต้ารับ ≥ 4 ช่อง (360 VA/จุด)', type: 'number', value: 12, step: 1, min: 0 },
+          { id: 'phase', label: 'ระบบไฟฟ้า', type: 'select', value: '3P', options: [{ value: '3P', label: '3 เฟส 400 V' }, { value: '1P', label: '1 เฟส 230 V' }] }
+        ],
+        compute: (mode, v) => {
+          if (v.stdOutlets < 0 || v.quadOutlets < 0 || (v.stdOutlets === 0 && v.quadOutlets === 0)) {
+            return { error: 'กรุณาระบุจำนวนเต้ารับอย่างน้อย 1 จุด' };
+          }
+          const connectedVa = v.stdOutlets * 180 + v.quadOutlets * 360;
+          const connectedKva = connectedVa / 1000;
+          let demandKva = connectedKva;
+          if (mode === 'non-dwelling' && connectedKva > 10) {
+            demandKva = 10 + (connectedKva - 10) * 0.5;
+          }
+          const amps = v.phase === '3P'
+            ? (demandKva * 1000) / (Math.sqrt(3) * 400)
+            : (demandKva * 1000) / 230;
+          return {
+            status: 'pass',
+            statusText: 'คำนวณตามเกณฑ์ วสท.',
+            primary: `${demandKva.toFixed(2)} kVA`,
+            sub: `โหลดติดตั้งรวม ${connectedKva.toFixed(2)} kVA → หลังคิด Demand Factor คงเหลือ ${demandKva.toFixed(2)} kVA`,
+            metrics: [
+              { label: 'Connected Load', value: `${connectedKva.toFixed(2)} kVA` },
+              { label: 'ส่วนลด Demand', value: `${(connectedKva - demandKva).toFixed(2)} kVA` },
+              { label: 'กระแสโหลด (${v.phase})'.replace('${v.phase}', v.phase), value: `${amps.toFixed(2)} A` }
+            ]
+          };
+        },
+        formula: 'ตาราง 3-2 (อาคารไม่ใช่ที่อยู่อาศัย): 10 kVA แรก คิด 100% + ส่วนเกิน 10 kVA คิด 50%',
+        symbols: ['เต้ารับ 1–3 ช่อง = 180 VA/จุด', 'เต้ารับ ≥ 4 ช่อง = 360 VA/จุด'],
+        example: { desc: 'สำนักงานมีเต้ารับ 180 VA จำนวน 60 จุด และ 360 VA จำนวน 10 จุด', rows: [['Connected Load', '14.40 kVA'], ['10 kVA แรก (100%)', '10.00 kVA'], ['ส่วนเกิน 4.4 kVA (50%)', '2.20 kVA'], ['Demand Load สุทธิ', '12.20 kVA']] },
+        nextTools: ['main-breaker', 'neutral-sizing', 'cable-sizing'],
+        assumptions: ['เต้ารับสำหรับเครื่องใช้ไฟฟ้าเฉพาะขนาดใหญ่ ต้องคิดโหลดตามพิกัดจริงของอุปกรณ์']
+      },
+
+      {
+        id: 'neutral-sizing',
+        category: 'loads',
+        title: 'คำนวณขนาดสายนิวทรัลและผลกระทบฮาร์มอนิก',
+        shortDesc: 'คำนวณกระแสสายนิวทรัลตามข้อ 3.2.4 (ลดขนาดส่วนเกิน 200 A) และตรวจสอบกรณีมี 3rd Harmonic',
+        stdRef: 'วสท. 2564 ข้อ 3.2.4 & ภาคผนวก ฌ. (ตาราง ฌ.3-1)',
+        keywords: 'นิวทรัล neutral 3.2.4 ฮาร์มอนิก harmonic 3rd',
+        modes: [
+          { id: 'normal', label: 'โหลดทั่วไป (ข้อ 3.2.4)' },
+          { id: 'harmonic', label: 'โหลดฮาร์มอนิกสูง (ภาคผนวก ฌ.)' }
+        ],
+        inputs: [
+          { id: 'maxUnbal', label: 'กระแสไม่สมดุลสูงสุด / กระแสเฟส (A)', type: 'number', value: 320, step: 10, min: 1 },
+          { id: 'thdi', label: 'สัดส่วน 3rd Harmonic (%) — เฉพาะโหมดฮาร์มอนิก', type: 'number', value: 35, step: 1, min: 0, max: 100 }
+        ],
+        compute: (mode, v) => {
+          if (v.maxUnbal <= 0) return { error: 'กระแสต้องมากกว่า 0 A' };
+          if (mode === 'normal') {
+            const nAmp = v.maxUnbal <= 200 ? v.maxUnbal : 200 + (v.maxUnbal - 200) * 0.70;
+            const reductionPct = ((1 - nAmp / v.maxUnbal) * 100).toFixed(1);
+            return {
+              status: 'pass',
+              statusText: v.maxUnbal > 200 ? 'ลดขนาดสายนิวทรัลได้' : 'ใช้ 100% ของสายเฟส',
+              primary: `${nAmp.toFixed(1)} A`,
+              sub: v.maxUnbal > 200
+                ? `200 A แรกคิด 100% + ส่วนเกิน ${(v.maxUnbal - 200).toFixed(0)} A คิด 70% (ลดจากกระแสเฟสได้ ${reductionPct}%)`
+                : 'กระแสไม่เกิน 200 A ต้องคิดขนาดสายนิวทรัล 100% ตามข้อ 3.2.4',
+              metrics: [
+                { label: 'กระแสสายเฟส', value: `${v.maxUnbal} A` },
+                { label: 'กระแสออกแบบนิวทรัล', value: `${nAmp.toFixed(1)} A` },
+                { label: 'ตัวคูณลดขนาด', value: v.maxUnbal > 200 ? '70% (ส่วนเกิน)' : '100%' }
+              ]
+            };
+          } else {
+            // 3rd harmonic in 3-phase 4-wire: I_N ≈ 3 * (%3rd / 100) * I_phase
+            const ratio = v.thdi / 100;
+            const nHarm = 3 * ratio * v.maxUnbal;
+            const factor = nHarm > v.maxUnbal ? 'ห้ามลดขนาด (นิวทรัล > เฟส!)' : 'ห้ามลดขนาดต่ำกว่า 100%';
+            return {
+              status: nHarm > v.maxUnbal ? 'warn' : 'pass',
+              statusText: factor,
+              primary: `${nHarm.toFixed(1)} A (กระแสนิวทรัล)`,
+              sub: `เมื่อมีฮาร์มอนิกลำดับที่ 3 ร้อยละ ${v.thdi}% กระแสในสายนิวทรัลจะรวมกัน 3 เท่า (ห้ามลดขนาดตามข้อ 3.2.4)`,
+              metrics: [
+                { label: 'I_N / I_phase', value: `${(3 * ratio * 100).toFixed(0)}%` },
+                { label: 'เกณฑ์ วสท. ฌ.3-1', value: ratio > 0.33 ? 'ต้องเลือกสายจาก I_N' : 'ใช้สายเท่ากับสายเฟส' },
+                { label: 'การลดขนาดข้อ 3.2.4', value: 'ไม่อนุญาต' }
+              ]
+            };
+          }
+        },
+        formula: 'ทั่วไป: I_N = 200 + 0.7×(I_max − 200) เมื่อ I_max > 200 A | ฮาร์มอนิก: I_N ≈ 3 × I_3rd',
+        symbols: ['I_max = กระแสไม่สมดุลสูงสุด (A)', 'I_3rd = กระแสฮาร์มอนิกลำดับที่ 3 ต่อเฟส (A)'],
+        example: { desc: 'สายป้อนหลัก 3 เฟส กระแสไม่สมดุลสูงสุด 320 A (โหลดทั่วไป)', rows: [['200 A แรก (100%)', '200.0 A'], ['ส่วนเกิน 120 A (70%)', '84.0 A'], ['กระแสออกแบบสายนิวทรัล', '284.0 A']] },
+        nextTools: ['cable-sizing', 'main-breaker'],
+        assumptions: ['ระบบที่มีหลอดดิสชาร์จหรือโหลดอิเล็กทรอนิกส์จำนวนมาก ห้ามลดขนาดสายนิวทรัล (ข้อ 3.2.4 และภาคผนวก ฌ.)']
+      },
+
+      {
+        id: 'cable-sizing',
+        category: 'cables',
+        title: 'หาขนาดสายไฟฟ้าและตัวคูณปรับค่า (Cable Sizing & Derating)',
+        shortDesc: 'เลือกขนาดสายทองแดง PVC 70°C / XLPE 90°C พร้อมคำนวณตัวคูณอุณหภูมิและกลุ่มสายในท่อ',
+        stdRef: 'วสท. 2564 ตารางที่ 5-20, 5-27, 5-43 & 5-8',
+        keywords: 'ขนาดสายไฟ cable sizing ตาราง 5-20 5-27 5-43 5-8 pvc xlpe',
+        modes: [
+          { id: 'pvc', label: 'PVC 70°C (60227 IEC 01)' },
+          { id: 'xlpe', label: 'XLPE 90°C (IEC 60502)' }
+        ],
+        inputs: [
+          { id: 'phase', label: 'ระบบไฟฟ้า', type: 'select', value: '3P', options: [{ value: '3P', label: '3 เฟส (3 ตัวนำมีกระแส)' }, { value: '1P', label: '1 เฟส (2 ตัวนำมีกระแส)' }] },
+          { id: 'breakerA', label: 'พิกัดเบรกเกอร์ / กระแสป้องกัน (I_n, A)', type: 'number', value: 40, step: 5, min: 1 },
+          { id: 'ambTemp', label: 'อุณหภูมิโดยรอบ (ตาราง 5-43)', type: 'select', value: '40', options: [{ value: '30', label: '30°C' }, { value: '35', label: '35°C' }, { value: '40', label: '40°C (มาตรฐาน)' }, { value: '45', label: '45°C' }, { value: '50', label: '50°C' }, { value: '55', label: '55°C' }] },
+          { id: 'circuits', label: 'จำนวนวงจรในท่อเดียวกัน (ตาราง 5-8)', type: 'select', value: '1', options: [{ value: '1', label: '1 วงจร (1.00)' }, { value: '2', label: '2 วงจร (0.80)' }, { value: '3', label: '3 วงจร (0.70)' }, { value: '4', label: '4 วงจร (0.65)' }, { value: '5', label: '5 วงจร (0.60)' }, { value: '6', label: '6 วงจร (0.57)' }] },
+          { id: 'circuitType', label: 'ประเภทวงจร', type: 'select', value: 'branch', options: [{ value: 'branch', label: 'วงจรย่อย (ขั้นต่ำ 2.5 mm²)' }, { value: 'feeder', label: 'สายป้อน (ขั้นต่ำ 4 mm²)' }] }
+        ],
+        compute: (mode, v) => {
+          if (v.breakerA <= 0) return { error: 'พิกัดเบรกเกอร์ต้องมากกว่า 0 A' };
+          const ca = EIT_DATA.tempDerating[v.ambTemp][mode];
+          const cg = EIT_DATA.groupDerating[v.circuits];
+          const totalFactor = ca * cg;
+          const reqIz = v.breakerA / totalFactor;
+          const minSize = v.circuitType === 'feeder' ? 4 : 2.5;
+          const key = mode === 'pvc' ? (v.phase === '3P' ? 'pvc3P' : 'pvc1P') : (v.phase === '3P' ? 'xlpe3P' : 'xlpe1P');
+          const picked = EIT_DATA.cables.find(c => c.size >= minSize && c[key] >= reqIz);
+          if (!picked) {
+            return {
+              status: 'warn',
+              statusText: 'เกินขนาดสายเดี่ยว 300 mm²',
+              primary: 'แนะนำเดินสายขนาน',
+              sub: `พิกัดกระแสที่ต้องการหลังปรับค่า (${reqIz.toFixed(1)} A) เกินพิกัดสายเดี่ยว 300 mm²`,
+              metrics: [
+                { label: 'ตัวคูณ Ca × Cg', value: totalFactor.toFixed(3) },
+                { label: 'Iz ขั้นต่ำที่ต้องการ', value: `${reqIz.toFixed(1)} A` },
+                { label: 'ขนาดขั้นต่ำตามชนิดวงจร', value: `${minSize} mm²` }
+              ]
+            };
+          }
+          const actualIzPrime = picked[key] * totalFactor;
+          return {
+            status: 'pass',
+            statusText: 'ผ่านเกณฑ์ Iz\' ≥ In',
+            primary: `${picked.size} mm² (${mode.toUpperCase()})`,
+            sub: `พิกัดสายในตาราง ${picked[key]} A × ตัวคูณรวม ${totalFactor.toFixed(3)} = ${actualIzPrime.toFixed(1)} A (มากกว่า CB ${v.breakerA} A)`,
+            metrics: [
+              { label: 'Ca (อุณหภูมิ) / Cg (กลุ่ม)', value: `${ca.toFixed(2)} / ${cg.toFixed(2)}` },
+              { label: 'Iz ที่ต้องการ (In / Ca·Cg)', value: `${reqIz.toFixed(1)} A` },
+              { label: 'พิกัดสุทธิสาย (Iz\')', value: `${actualIzPrime.toFixed(1)} A` }
+            ]
+          };
+        },
+        formula: 'I_z_required = I_n / (C_a × C_g) โดยต้องเลือกสายที่ I_z_table ≥ I_z_required และ ≥ ขนาดขั้นต่ำ',
+        symbols: ['I_n = พิกัดกระแสเครื่องป้องกันกระแสเกิน (A)', 'C_a = ตัวคูณปรับค่าอุณหภูมิ (ตาราง 5-43)', 'C_g = ตัวคูณปรับค่าจำนวนวงจร (ตาราง 5-8)'],
+        example: { desc: 'วงจรย่อย 3 เฟส เบรกเกอร์ 40 A สาย PVC 70°C เดิน 2 วงจรในท่อ ที่อุณหภูมิ 40°C', rows: [['Ca (40°C) × Cg (2 วงจร)', '1.00 × 0.80 = 0.80'], ['Iz ที่ต้องการ', '40 / 0.80 = 50.0 A'], ['เลือกสายจากตาราง', '16 mm² (พิกัด 56 A)'], ['พิกัดสุทธิ (Iz\')', '56 × 0.80 = 44.8 A ≥ 40 A']] },
+        nextTools: ['voltage-drop', 'conduit-fill', 'grounding-size'],
+        assumptions: ['อ้างอิงวิธีติดตั้งกลุ่มที่ 2 (ร้อยท่อเดินเกาะผนัง/ในฝ้า) อุณหภูมิอ้างอิง 40°C', 'ต้องนำไปตรวจสอบแรงดันตก (≤ 5%) ในขั้นตอนถัดไปเสมอ']
+      },
+
+      {
+        id: 'voltage-drop',
+        category: 'cables',
+        title: 'คำนวณแรงดันตก (Voltage Drop ≤ 5%)',
+        shortDesc: 'ตรวจสอบแรงดันตกจากค่า mV/A/m ตามภาคผนวก ฐ. เทียบเกณฑ์รวมไม่เกิน 5% ของแรงดันระบุ (ข้อ 3.6)',
+        stdRef: 'วสท. 2564 ข้อ 3.6 & ภาคผนวก ฐ. (ตาราง ฐ.1–ฐ.4)',
+        keywords: 'แรงดันตก voltage drop 5% ภาคผนวก ฐ mv/a/m',
+        modes: [
+          { id: '3P', label: '3 เฟส (400 V)' },
+          { id: '1P', label: '1 เฟส (230 V)' }
+        ],
+        inputs: [
+          { id: 'insul', label: 'ชนิดฉนวนสายไฟ', type: 'select', value: 'pvc', options: [{ value: 'pvc', label: 'PVC 70°C (ตาราง ฐ.1 / ฐ.2)' }, { value: 'xlpe', label: 'XLPE 90°C (ตาราง ฐ.3 / ฐ.4)' }] },
+          { id: 'size', label: 'ขนาดสายไฟฟ้า (mm²)', type: 'select', value: '16', options: EIT_DATA.cables.map(c => ({ value: String(c.size), label: `${c.size} mm²` })) },
+          { id: 'current', label: 'กระแสโหลดจริง (I_b, A)', type: 'number', value: 35, step: 1, min: 0.5 },
+          { id: 'length', label: 'ความยาวสาย (เมตร)', type: 'number', value: 65, step: 5, min: 1 }
+        ],
+        compute: (mode, v) => {
+          if (v.current <= 0 || v.length <= 0) return { error: 'กระแสและความยาวสายต้องมากกว่า 0' };
+          const cable = EIT_DATA.cables.find(c => String(c.size) === String(v.size));
+          const mvKey = mode === '3P'
+            ? (v.insul === 'pvc' ? 'mv3P_pvc' : 'mv3P_xlpe')
+            : (v.insul === 'pvc' ? 'mv1P_pvc' : 'mv1P_xlpe');
+          const mv = cable[mvKey];
+          const vNom = mode === '3P' ? 400 : 230;
+          const vdVolt = (mv * v.current * v.length) / 1000;
+          const vdPct = (vdVolt / vNom) * 100;
+          const pass = vdPct <= 5.0;
+          const warn = vdPct > 3.0 && vdPct <= 5.0;
+          const pctBar = Math.min(vdPct / 6 * 100, 100);
+          return {
+            status: !pass ? 'fail' : (warn ? 'warn' : 'pass'),
+            statusText: !pass ? 'เกินเกณฑ์ 5% (ต้องเพิ่มขนาดสาย)' : (warn ? 'ผ่านเกณฑ์รวม 5% (ควรเผื่อสายป้อน)' : 'ผ่านเกณฑ์ดีมาก (≤ 3%)'),
+            primary: `${vdPct.toFixed(2)}% (${vdVolt.toFixed(2)} V)`,
+            sub: `แรงดันตก ${vdVolt.toFixed(2)} V จากแรงดันระบบ ${vNom} V (เกณฑ์รวมทั้งระบบ วสท. ข้อ 3.6 ต้อง ≤ 5%)`,
+            extraHtml: `
+              <div class="mt-2">
+                <div class="flex justify-between text-xs font-medium text-slate-600 mb-1">
+                  <span>0%</span><span>3% (แนะนำย่อย)</span><span class="font-bold text-[#0F2430]">5% (เกณฑ์สูงสุด วสท.)</span>
+                </div>
+                <div class="w-full h-3 bg-white rounded-full overflow-hidden border border-[#BFE6E8] relative">
+                  <div class="h-full transition-all duration-300 ${!pass ? 'bg-red-500' : (warn ? 'bg-amber-500' : 'bg-[#136F78]')}" style="width: ${pctBar}%"></div>
+                </div>
+              </div>
+            `,
+            metrics: [
+              { label: 'ค่า mV/A/m จากตาราง', value: `${mv} mV/A/m` },
+              { label: 'แรงดันปลายทางคงเหลือ', value: `${(vNom - vdVolt).toFixed(1)} V` },
+              { label: 'เกณฑ์ วสท. ข้อ 3.6', value: '≤ 5.00%' }
+            ]
+          };
+        },
+        formula: 'VD (V) = (mV/A/m × I_b × L) / 1000 | %VD = (VD / V_nominal) × 100',
+        symbols: ['mV/A/m = ค่าแรงดันตกต่อแอมป์ต่อเมตร (ภาคผนวก ฐ.)', 'I_b = กระแสโหลดจริง (A)', 'L = ความยาววงจรทางเดียว (m)'],
+        example: { desc: 'วงจร 3 เฟส 400 V สาย PVC 16 mm² กระแส 35 A ยาว 65 m', rows: [['ค่า mV/A/m (ฐ.2)', '2.4 mV/A/m'], ['แรงดันตก (V)', '5.46 V'], ['เปอร์เซ็นต์แรงดันตก', '1.37% (ผ่าน ≤ 5%)']] },
+        nextTools: ['conduit-fill', 'cable-sizing', 'grounding-size'],
+        assumptions: ['เกณฑ์ 5% ในข้อ 3.6 นับรวมตั้งแต่จุดต่อมิเตอร์ (หรือเมนสวิตช์แรงต่ำกรณีมีหม้อแปลง) จนถึงจุดใช้ไฟฟ้าที่ไกลที่สุด']
+      },
+
+      {
+        id: 'conduit-fill',
+        category: 'conduits',
+        title: 'คำนวณขนาดท่อร้อยสาย (% Conduit Fill)',
+        shortDesc: 'ตรวจสอบพื้นที่หน้าตัดสายไฟในท่อร้อยสายตามเกณฑ์ 53% (1 เส้น), 31% (2 เส้น) และ 40% (≥3 เส้น)',
+        stdRef: 'วสท. 2564 ตารางที่ 5-3 & ภาคผนวก ฎ.',
+        keywords: 'ท่อร้อยสาย conduit fill emt ตาราง 5-3 ภาคผนวก ฎ',
+        modes: [],
+        inputs: [
+          { id: 'cableSize', label: 'ขนาดสายไฟ (60227 IEC 01)', type: 'select', value: '16', options: EIT_DATA.cables.map(c => ({ value: String(c.size), label: `${c.size} mm²` })) },
+          { id: 'numWires', label: 'จำนวนสายทั้งหมดในท่อ (เส้น)', type: 'number', value: 4, step: 1, min: 1, max: 30 },
+          { id: 'conduitInch', label: 'ขนาดท่อ EMT ที่ต้องการตรวจสอบ', type: 'select', value: '1"', options: EIT_DATA.conduits.map(cd => ({ value: cd.inch, label: `ท่อ ${cd.inch} (${cd.mm} mm)` })) }
+        ],
+        compute: (_, v) => {
+          if (v.numWires < 1) return { error: 'จำนวนสายต้องอย่างน้อย 1 เส้น' };
+          const cable = EIT_DATA.cables.find(c => String(c.size) === String(v.cableSize));
+          const conduit = EIT_DATA.conduits.find(cd => cd.inch === v.conduitInch);
+          const maxPct = v.numWires === 1 ? 53 : (v.numWires === 2 ? 31 : 40);
+          const totalWireArea = cable.odAreaMm2 * v.numWires;
+          const actualPct = (totalWireArea / conduit.innerAreaMm2) * 100;
+          const recConduit = EIT_DATA.conduits.find(cd => (totalWireArea / cd.innerAreaMm2) * 100 <= maxPct);
+          const pass = actualPct <= maxPct;
+          return {
+            status: pass ? 'pass' : 'fail',
+            statusText: pass ? `ผ่านเกณฑ์ ≤ ${maxPct}%` : `เกินเกณฑ์ ${maxPct}% (แน่นเกินไป)`,
+            primary: `${actualPct.toFixed(1)}% Fill (เกณฑ์ ≤ ${maxPct}%)`,
+            sub: pass
+              ? `ท่อ EMT ${conduit.inch} บรรจุสาย ${v.cableSize} mm² จำนวน ${v.numWires} เส้นได้ตามมาตรฐาน`
+              : `ท่อ ${conduit.inch} แน่นเกินเกณฑ์ แนะนำขยับเป็นท่อ ${recConduit ? recConduit.inch : 'ขนาดใหญ่กว่า 4"'}`,
+            metrics: [
+              { label: 'พื้นที่สายรวม', value: `${totalWireArea.toFixed(1)} mm²` },
+              { label: 'พื้นที่ภายในท่อ', value: `${conduit.innerAreaMm2} mm²` },
+              { label: 'ท่อเล็กสุดที่ผ่าน', value: recConduit ? recConduit.inch : '> 4"' }
+            ]
+          };
+        },
+        formula: '% Fill = (N × A_wire / A_conduit_inner) × 100 ≤ เกณฑ์ตารางที่ 5-3',
+        symbols: ['1 เส้น ≤ 53%', '2 เส้น ≤ 31%', '≥ 3 เส้น ≤ 40% (สาย PVC ทั่วไป)'],
+        example: { desc: 'สาย 60227 IEC 01 ขนาด 16 mm² จำนวน 4 เส้น ในท่อ EMT 1"', rows: [['พื้นที่สาย 4 เส้น', '201.2 mm²'], ['พื้นที่ท่อ 1"', '547 mm²'], ['% Fill จริง', '36.8% (ผ่าน ≤ 40%)']] },
+        nextTools: ['pullbox-clearance', 'cable-sizing'],
+        assumptions: ['กรณีสายหุ้มตะกั่ว (Lead-sheathed) ใช้เกณฑ์ 55% / 30% / 40% / 38% / 35% ตามตารางที่ 5-3', 'หากใช้ท่อเหล็ก มอก. 770 ให้ตรวจสอบร่วมกับตารางสำเร็จรูปในภาคผนวก ฎ.']
+      },
+
+      {
+        id: 'pullbox-clearance',
+        category: 'conduits',
+        title: 'ขนาด Pull Box ที่ว่างปฏิบัติงาน & รหัสสีสายไฟ',
+        shortDesc: 'คำนวณขนาด Pull Box แรงต่ำ (ข้อ 5.16.3) พร้อมอ้างอิงที่ว่างหน้าตู้ (ตาราง 1-1) และรหัสสีสายไฟ',
+        stdRef: 'วสท. 2564 ข้อ 5.16.3, 5.1.11 & ตาราง 1-1',
+        keywords: 'pull box รหัสสีสายไฟ ที่ว่างปฏิบัติงาน working space 5.16.3 5.1.11',
+        modes: [
+          { id: 'straight', label: 'ดึงตรง (Straight Pull: 8×)' },
+          { id: 'angle', label: 'ดึงหักมุม / ตัว U (6× + อื่นๆ)' }
+        ],
+        inputs: [
+          { id: 'maxConduitMm', label: 'ขนาดท่อใหญ่สุดที่เข้ากล่อง (mm)', type: 'number', value: 50, step: 5, min: 15 },
+          { id: 'otherConduitsMm', label: 'ผลรวมขนาดท่ออื่นในแถวเดียวกัน (mm) — โหมดหักมุม', type: 'number', value: 65, step: 5, min: 0 }
+        ],
+        compute: (mode, v) => {
+          if (v.maxConduitMm <= 0 || v.otherConduitsMm < 0) return { error: 'ขนาดท่อใหญ่สุดต้องมากกว่า 0 mm' };
+          const minLenMm = mode === 'straight'
+            ? 8 * v.maxConduitMm
+            : 6 * v.maxConduitMm + v.otherConduitsMm;
+          return {
+            status: 'pass',
+            statusText: 'ตามเกณฑ์ ข้อ 5.16.3',
+            primary: `≥ ${minLenMm} mm (${(minLenMm / 10).toFixed(1)} cm)`,
+            sub: mode === 'straight'
+              ? `ความยาวกล่องดึงตรงต้องไม่น้อยกว่า 8 × ${v.maxConduitMm} mm`
+              : `ระยะห่างถึงผนังตรงข้ามต้องไม่น้อยกว่า (6 × ${v.maxConduitMm}) + ${v.otherConduitsMm} mm`,
+            extraHtml: `
+              <div class="mt-3 pt-3 border-t border-[#BFE6E8]">
+                <div class="text-xs font-bold text-[#0F2430] mb-2">รหัสสีสายไฟฟ้ามาตรฐาน (วสท. 2564 ข้อ 5.1.11):</div>
+                <div class="flex flex-wrap gap-2 text-xs">
+                  <span class="px-2.5 py-1 rounded-md bg-amber-900 text-white font-semibold">L1 / L : น้ำตาล</span>
+                  <span class="px-2.5 py-1 rounded-md bg-neutral-900 text-white font-semibold">L2 : ดำ</span>
+                  <span class="px-2.5 py-1 rounded-md bg-slate-500 text-white font-semibold">L3 : เทา</span>
+                  <span class="px-2.5 py-1 rounded-md bg-sky-500 text-white font-semibold">N : ฟ้า</span>
+                  <span class="px-2.5 py-1 rounded-md font-semibold text-[#0F2430]" style="background: repeating-linear-gradient(45deg, #22c55e, #22c55e 8px, #facc15 8px, #facc15 16px);">PE : เขียวแถบเหลือง</span>
+                </div>
+              </div>
+            `,
+            metrics: [
+              { label: 'ความกว้างที่ว่างหน้าตู้', value: '≥ 0.75 m' },
+              { label: 'ความสูงที่ว่างปฏิบัติงาน', value: '≥ 2.00 m' },
+              { label: 'ความส่องสว่างขั้นต่ำ', value: '≥ 200 lux' }
+            ]
+          };
+        },
+        formula: 'ดึงตรง: L ≥ 8 × D_max | หักมุม/ตัว U: L ≥ (6 × D_max) + ΣD_others',
+        symbols: ['D_max = เส้นผ่านศูนย์กลางระบุท่อใหญ่สุด (mm)', 'ΣD_others = ผลรวมขนาดท่ออื่นในแถวเดียวกัน (mm)'],
+        example: { desc: 'Pull Box ดึงหักมุม ท่อใหญ่สุด 50 mm (2") และมีท่ออื่นในแถว 40 mm + 25 mm', rows: [['6 × D_max', '300 mm'], ['ΣD_others (40+25)', '65 mm'], ['ระยะต่ำสุดของกล่อง', '365 mm']] },
+        nextTools: ['conduit-fill', 'grounding-size'],
+        assumptions: ['ความลึกของที่ว่างเพื่อปฏิบัติงานหน้าตู้ (0.90–1.20 m+) ให้ตรวจสอบตามกรณีที่ 1, 2, 3 ในตารางที่ 1-1 ของ วสท. 2564']
+      },
+
+      {
+        id: 'grounding-size',
+        category: 'grounding',
+        title: 'คำนวณขนาดสายต่อหลักดินและสายดินบริภัณฑ์',
+        shortDesc: 'หาขนาดสายต่อหลักดิน (ตาราง 4-1) และสายดินบริภัณฑ์ (ตาราง 4-2) พร้อมตรวจสอบเกณฑ์ Loop Impedance',
+        stdRef: 'วสท. 2564 บทที่ 4 (ตาราง 4-1, 4-2 & ข้อ 4.27)',
+        keywords: 'สายดิน หลักดิน ตาราง 4-1 4-2 grounding loop impedance ภาคผนวก ญ',
+        modes: [],
+        inputs: [
+          { id: 'mainCuMm2', label: 'ขนาดสายตัวนำประธานทองแดง (mm²) — ตาราง 4-1', type: 'select', value: '35', options: EIT_DATA.cables.filter(c => c.size >= 4).map(c => ({ value: String(c.size), label: `${c.size} mm²` })) },
+          { id: 'ocpdAmp', label: 'พิกัดเครื่องป้องกันกระแสเกินวงจร (OCPD, A) — ตาราง 4-2', type: 'number', value: 100, step: 10, min: 10, max: 6000 },
+          { id: 'lengthM', label: 'ความยาววงจรย่อย (m) — สำหรับเช็กเกณฑ์ 30 m', type: 'number', value: 25, step: 5, min: 1 }
+        ],
+        compute: (_, v) => {
+          if (v.ocpdAmp <= 0 || v.ocpdAmp > 6000 || v.lengthM <= 0) {
+            return { error: 'พิกัด OCPD ต้องอยู่ระหว่าง 1–6000 A และความยาว > 0 m' };
+          }
+          const mainSize = Number(v.mainCuMm2);
+          const gecRow = EIT_DATA.gecTable.find(r => mainSize <= r.maxMain);
+          const egcRow = EIT_DATA.egcTable.find(r => v.ocpdAmp <= r.maxOcpd);
+          const needLoopCheck = egcRow.warn30m && v.lengthM > 30;
+          return {
+            status: needLoopCheck ? 'warn' : 'pass',
+            statusText: needLoopCheck ? 'ต้องตรวจสอบ Zs (ภาคผนวก ญ.)' : 'ผ่านเกณฑ์ตาราง 4-1 & 4-2',
+            primary: `ต่อหลักดิน ${gecRow.gec} mm² • สายดินบริภัณฑ์ ${egcRow.egc} mm²`,
+            sub: needLoopCheck
+              ? `วงจรย่อยใช้สายดิน ${egcRow.egc} mm² และยาวเกิน 30 m (${v.lengthM} m) ต้องตรวจสอบค่า Earth Fault Loop Impedance (Zs) ตามภาคผนวก ญ.`
+              : `สายทองแดงทั้งระบบ ความต้านทานการต่อลงดินต้อง ≤ 5 Ω (ข้อ 4.27)`,
+            metrics: [
+              { label: 'สายต่อหลักดิน (ตาราง 4-1)', value: `${gecRow.gec} mm²` },
+              { label: 'สายดินบริภัณฑ์ (ตาราง 4-2)', value: `${egcRow.egc} mm²` },
+              { label: 'ความต้านทานดินสูงสุด', value: '≤ 5 Ω (ข้อ 4.27)' }
+            ]
+          };
+        },
+        formula: 'เปิดเทียบตารางที่ 4-1 (สายต่อหลักดิน) และตารางที่ 4-2 (สายดินบริภัณฑ์) | Z_s = U_0 / I_a',
+        symbols: ['สายต่อหลักดิน = สายจากตู้เมนไปยังหลักดิน', 'สายดินบริภัณฑ์ (EGC) = สายดินที่เดินร่วมกับวงจรไปยังอุปกรณ์'],
+        example: { desc: 'ตัวนำประธาน 35 mm², เมนเบรกเกอร์ 100 A, ความยาววงจร 25 m', rows: [['สายต่อหลักดิน (4-1)', '10 mm² Cu'], ['สายดินบริภัณฑ์ (4-2)', '10 mm² Cu'], ['เกณฑ์ความต้านทานดิน', '≤ 5 Ω']] },
+        nextTools: ['main-breaker', 'cable-sizing', 'voltage-drop'],
+        assumptions: ['RCD สำหรับวงจรเสี่ยงไฟฟ้าดูดต้องมีพิกัด IΔn ≤ 30 mA และตัดภายใน ≤ 0.04 วินาที ที่ 5×IΔn', 'กรณีดินความต้านทานสูงมาก การไฟฟ้าอาจผ่อนผันให้ไม่เกิน 25 Ω เป็นกรณีพิเศษ']
+      },
+
+      {
+        id: 'motor-protection',
+        category: 'motors',
+        title: 'ขนาดสายป้อนและอุปกรณ์ป้องกันมอเตอร์',
+        shortDesc: 'คำนวณขนาดสายมอเตอร์ (125% FLC), Overload Relay และพิกัด Short-Circuit Protection ตามตารางที่ 6-3',
+        stdRef: 'วสท. 2564 บทที่ 6 (ตาราง 6-1, 6-3 & ภาคผนวก ฏ.)',
+        keywords: 'มอเตอร์ motor 125% flc overload ตาราง 6-3 ac-3 คอนแทคเตอร์',
+        modes: [
+          { id: 'single', label: 'มอเตอร์เดี่ยว (125%)' },
+          { id: 'multi', label: 'หลายมอเตอร์ในสายป้อนเดียว' }
+        ],
+        inputs: [
+          { id: 'flcMax', label: 'กระแส FLC มอเตอร์ตัวใหญ่สุด (A)', type: 'number', value: 28, step: 1, min: 0.5 },
+          { id: 'flcOthers', label: 'ผลรวมกระแส FLC มอเตอร์ตัวอื่น (A) — โหมดหลายตัว', type: 'number', value: 30, step: 1, min: 0 },
+          { id: 'ocpdType', label: 'ชนิดเครื่องป้องกันลัดวงจร (ตาราง 6-3)', type: 'select', value: 'inverse', options: [{ value: 'inverse', label: 'Inverse-time CB (250%)' }, { value: 'dual', label: 'Dual-element Fuse (175%)' }, { value: 'nontime', label: 'Non-time delay Fuse (300%)' }, { value: 'inst', label: 'Instantaneous CB (800%)' }] }
+        ],
+        compute: (mode, v) => {
+          if (v.flcMax <= 0 || v.flcOthers < 0) return { error: 'กระแส FLC ต้องมากกว่า 0 A' };
+          const ampacityReq = mode === 'single'
+            ? 1.25 * v.flcMax
+            : 1.25 * v.flcMax + v.flcOthers;
+          const multMap = { inverse: 2.5, dual: 1.75, nontime: 3.0, inst: 8.0 };
+          const maxScpd = v.flcMax * multMap[v.ocpdType] + (mode === 'multi' ? v.flcOthers : 0);
+          const stdScpd = EIT_DATA.standardBreakers.find(b => b >= maxScpd) || Math.ceil(maxScpd);
+          const olMax = v.flcMax * 1.25;
+          return {
+            status: 'pass',
+            statusText: 'ตามเกณฑ์ บทที่ 6',
+            primary: `สาย ≥ ${ampacityReq.toFixed(1)} A • SCPD ≤ ${maxScpd.toFixed(0)} A`,
+            sub: `Overload Relay ตั้งช่วง ${(v.flcMax * 1.0).toFixed(1)}–${olMax.toFixed(1)} A | แนะนำคอนแทคเตอร์พิกัด AC-3 (ภาคผนวก ฏ.)`,
+            metrics: [
+              { label: 'พิกัดกระแสสายขั้นต่ำ', value: `${ampacityReq.toFixed(1)} A` },
+              { label: 'Overload (100–125%)', value: `${v.flcMax.toFixed(1)}–${olMax.toFixed(1)} A` },
+              { label: 'ค่าสูงสุด ตาราง 6-3', value: `${maxScpd.toFixed(0)} A (ใช้ ≤ ${stdScpd} A)` }
+            ]
+          };
+        },
+        formula: 'มอเตอร์เดี่ยว: I_cable ≥ 1.25 × FLC | หลายมอเตอร์: I_cable ≥ 1.25 × FLC_max + ΣFLC_others',
+        symbols: ['FLC = Full Load Current จากป้ายมอเตอร์หรือตาราง 6-1', 'AC-3 = ประเภทคอนแทคเตอร์สำหรับสตาร์ทมอเตอร์เหนี่ยวนำกรงกระรอก'],
+        example: { desc: 'มอเตอร์ 3 เฟส 15 kW (FLC = 28 A) ใช้ Inverse-time CB', rows: [['ขนาดสายขั้นต่ำ (125%)', '35.0 A'], ['Overload (100–125%)', '28.0–35.0 A'], ['CB สูงสุด (250% ตาราง 6-3)', '70 A']] },
+        nextTools: ['cable-sizing', 'voltage-drop', 'grounding-size'],
+        assumptions: ['หากพิกัดตาราง 6-3 ไม่สามารถสตาร์ทมอเตอร์ได้ (เช่น กระแสสตาร์ทสูงมาก) วสท. อนุญาตให้ขยับพิกัดเพิ่มได้ตามเงื่อนไขข้อยกเว้นในบทที่ 6']
+      },
+
+      {
+        id: 'transformer-cap',
+        category: 'motors',
+        title: 'ระบายอากาศห้องหม้อแปลง & คาปาซิเตอร์ปรับค่า PF',
+        shortDesc: 'คำนวณพื้นที่ช่องลม/พัดลม/แอร์ห้องหม้อแปลง (บทที่ 6) และขนาดสาย/kVAR สำหรับชุดคาปาซิเตอร์ (135%)',
+        stdRef: 'วสท. 2564 บทที่ 6 (หม้อแปลง & คาปาซิเตอร์)',
+        keywords: 'หม้อแปลง ระบายอากาศ คาปาซิเตอร์ capacitor kvar 135% pf',
+        modes: [
+          { id: 'tx', label: 'ระบายอากาศห้องหม้อแปลง' },
+          { id: 'cap', label: 'คาปาซิเตอร์ปรับ PF (135%)' }
+        ],
+        inputs: [
+          { id: 'kvaOrKw', label: 'พิกัดหม้อแปลง (kVA) / โหลดจริง (kW)', type: 'number', value: 1000, step: 50, min: 1 },
+          { id: 'lossOrPf1', label: 'Total Loss (kW) [หม้อแปลง] / PF เดิม [คาปาซิเตอร์]', type: 'number', value: 12, step: 0.1, min: 0.1 },
+          { id: 'pf2', label: 'PF เป้าหมาย (เฉพาะโหมดคาปาซิเตอร์)', type: 'number', value: 0.95, step: 0.01, min: 0.5, max: 0.99 }
+        ],
+        onModeChange: (mode, vals) => {
+          if (mode === 'tx') { vals.kvaOrKw = 1000; vals.lossOrPf1 = 12; }
+          if (mode === 'cap') { vals.kvaOrKw = 300; vals.lossOrPf1 = 0.78; vals.pf2 = 0.95; }
+        },
+        compute: (mode, v) => {
+          if (v.kvaOrKw <= 0 || v.lossOrPf1 <= 0) return { error: 'กรุณากรอกค่ามากกว่า 0' };
+          if (mode === 'tx') {
+            const natArea = Math.max(v.kvaOrKw / 1000, 0.05);
+            const fanCmm = v.lossOrPf1 * 8.40;
+            const acBtu = v.lossOrPf1 * 3412;
+            return {
+              status: 'pass',
+              statusText: 'ตามเกณฑ์ห้องหม้อแปลง บทที่ 6',
+              primary: `ช่องลม ≥ ${natArea.toFixed(2)} m² • พัดลม ≥ ${fanCmm.toFixed(1)} m³/min`,
+              sub: `สำหรับหม้อแปลง ${v.kvaOrKw} kVA (สูญเสีย ${v.lossOrPf1} kW): หากติดแอร์ต้องทำความเย็น ≥ ${acBtu.toLocaleString('en-US', { maximumFractionDigits: 0 })} BTU/h`,
+              metrics: [
+                { label: 'ช่องลมธรรมชาติ (≥1 m²/1000kVA)', value: `${natArea.toFixed(2)} m²` },
+                { label: 'พัดลม (8.40 CMM/kW)', value: `${fanCmm.toFixed(1)} CMM` },
+                { label: 'แอร์ (3,412 BTU/h/kW)', value: `${acBtu.toLocaleString('en-US', { maximumFractionDigits: 0 })} BTU/h` }
+              ]
+            };
+          } else {
+            if (v.lossOrPf1 >= v.pf2 || v.lossOrPf1 >= 1) return { error: 'PF เดิมต้องน้อยกว่า PF เป้าหมาย และ < 1.0' };
+            const tan1 = Math.tan(Math.acos(v.lossOrPf1));
+            const tan2 = Math.tan(Math.acos(v.pf2));
+            const kvar = v.kvaOrKw * (tan1 - tan2);
+            const iRated = (kvar * 1000) / (Math.sqrt(3) * 400);
+            const iDesign = iRated * 1.35;
+            return {
+              status: 'pass',
+              statusText: 'สาย/สวิตช์ ≥ 135% ตามบทที่ 6',
+              primary: `${kvar.toFixed(1)} kVAR (สาย ≥ ${iDesign.toFixed(1)} A)`,
+              sub: `ปรับ PF จาก ${v.lossOrPf1} เป็น ${v.pf2} ที่โหลด ${v.kvaOrKw} kW (กระแสพิกัด ${iRated.toFixed(1)} A → ออกแบบ 135% = ${iDesign.toFixed(1)} A)`,
+              metrics: [
+                { label: 'ขนาดคาปาซิเตอร์รวม', value: `${kvar.toFixed(1)} kVAR` },
+                { label: 'กระแสพิกัด (400 V)', value: `${iRated.toFixed(1)} A` },
+                { label: 'สาย & สวิตช์ (≥135%)', value: `${iDesign.toFixed(1)} A` }
+              ]
+            };
+          }
+        },
+        formula: 'หม้อแปลง: ช่องลม ≥ 1 m²/1000 kVA, พัดลม ≥ 8.40 CMM/kW | คาปาซิเตอร์: kVAR = kW×(tan φ1 − tan φ2), สาย ≥ 135% I_rated',
+        symbols: ['CMM = ลูกบาศก์เมตรต่อนาที (m³/min)', 'I_rated = กระแสพิกัดคาปาซิเตอร์ที่แรงดัน 400 V'],
+        example: { desc: 'ห้องหม้อแปลง 1,000 kVA สูญเสียรวม 12 kW', rows: [['ช่องระบายอากาศธรรมชาติ', '1.00 m²'], ['พัดลมระบายอากาศ', '100.8 m³/min'], ['เครื่องปรับอากาศ', '40,944 BTU/h']] },
+        nextTools: ['cable-sizing', 'grounding-size'],
+        assumptions: ['ช่องระบายอากาศธรรมชาติต้องมีพื้นที่สุทธิขั้นต่ำไม่น้อยกว่า 0.05 m² เสมอ (บทที่ 6)']
+      }
+    ];
+
+    // =========================================================================
+    // 3. STATE & RENDERING
+    // =========================================================================
+    let state = {
+      search: '',
+      activeCategory: 'all',
+      activeCalcId: null,
+      activeMode: null,
+      inputValues: {}
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function showToast(msg) {
+      $('toast-msg').textContent = msg;
+      $('toast').classList.remove('hidden');
+      setTimeout(() => $('toast').classList.add('hidden'), 2400);
+    }
+
+    function renderDirectory() {
+      const q = state.search.trim().toLowerCase();
+      const filtered = CALCULATORS.filter(c => {
+        const matchCat = state.activeCategory === 'all' || c.category === state.activeCategory;
+        const matchQ = !q ||
+          c.title.toLowerCase().includes(q) ||
+          c.shortDesc.toLowerCase().includes(q) ||
+          c.stdRef.toLowerCase().includes(q) ||
+          c.keywords.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      // Pills
+      const pillsHtml = [
+        `<button data-cat="all" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors ${state.activeCategory === 'all' ? 'aqua-badge shadow-sm' : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'}">ทั้งหมด (${CALCULATORS.length})</button>`,
+        ...CATEGORIES.map(cat => {
+          const count = CALCULATORS.filter(c => c.category === cat.id).length;
+          const active = state.activeCategory === cat.id;
+          return `<button data-cat="${cat.id}" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors ${active ? 'aqua-badge shadow-sm' : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'}">${cat.name.split('.')[1].trim()} (${count})</button>`;
+        })
+      ].join('');
+      $('category-pills').innerHTML = pillsHtml;
+
+      document.querySelectorAll('.cat-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeCategory = btn.dataset.cat;
+          renderDirectory();
+        });
+      });
+
+      if (filtered.length === 0) {
+        $('categories-container').innerHTML = '';
+        $('empty-search-state').classList.remove('hidden');
+        $('tool-count-label').textContent = 'พบ 0 เครื่องมือ';
+        lucide.createIcons();
+        return;
+      }
+
+      $('empty-search-state').classList.add('hidden');
+      $('tool-count-label').textContent = `แสดง ${filtered.length} จากทั้งหมด ${CALCULATORS.length} เครื่องมือ (อ้างอิง วสท. 2564)`;
+
+      const sectionsHtml = CATEGORIES.map(cat => {
+        const items = filtered.filter(c => c.category === cat.id);
+        if (items.length === 0) return '';
+        const cards = items.map(c => `
+          <div data-calc-id="${c.id}" class="calc-card cursor-pointer bg-white rounded-2xl border border-slate-200 hover:border-[#85CED1] hover:shadow-md p-5 transition-all flex flex-col justify-between group">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold aqua-badge">${c.stdRef}</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-400 group-hover:text-[#136F78] transition-colors"></i>
+              </div>
+              <h3 class="font-bold text-base text-[#0F2430] group-hover:text-[#136F78] transition-colors leading-snug mb-1.5">${c.title}</h3>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${c.shortDesc}</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-[#136F78]">
+              <span>เปิดเครื่องมือคำนวณ</span>
+              <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </div>
+          </div>
+        `).join('');
+
+        return `
+          <div>
+            <div class="flex items-center gap-2.5 mb-3.5">
+              <div class="w-8 h-8 rounded-lg flex items-center justify-center aqua-tint border">
+                <i data-lucide="${cat.icon}" class="w-4 h-4 text-[#136F78]"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-base sm:text-lg text-[#0F2430]">${cat.name} <span class="text-sm font-normal text-slate-500">(${items.length})</span></h3>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">${cards}</div>
+          </div>
+        `;
+      }).join('');
+
+      $('categories-container').innerHTML = sectionsHtml;
+      document.querySelectorAll('.calc-card').forEach(card => {
+        card.addEventListener('click', () => openCalculator(card.dataset.calcId));
+      });
+      lucide.createIcons();
+    }
+
+    function openCalculator(calcId) {
+      const calc = CALCULATORS.find(c => c.id === calcId);
+      if (!calc) return;
+      state.activeCalcId = calc.id;
+      state.activeMode = calc.modes.length > 0 ? calc.modes[0].id : null;
+      state.inputValues = {};
+      calc.inputs.forEach(inp => { state.inputValues[inp.id] = inp.value; });
+
+      $('directory-view').classList.add('hidden');
+      $('calculator-view').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      const catObj = CATEGORIES.find(ct => ct.id === calc.category);
+      $('calc-breadcrumb').textContent = `${catObj.name} / ${calc.title}`;
+      $('calc-category-tag').textContent = catObj.name;
+      $('calc-std-badge').textContent = calc.stdRef;
+      $('calc-title').textContent = calc.title;
+      $('calc-desc').textContent = calc.shortDesc;
+
+      // Modes
+      if (calc.modes.length > 0) {
+        $('mode-selector-wrap').classList.remove('hidden');
+        renderModes(calc);
+      } else {
+        $('mode-selector-wrap').classList.add('hidden');
+      }
+
+      renderInputs(calc);
+      renderStaticDetails(calc);
+      evaluateCalculator(calc);
+      lucide.createIcons();
+    }
+
+    function renderModes(calc) {
+      $('mode-buttons').innerHTML = calc.modes.map(m => {
+        const active = state.activeMode === m.id;
+        return `<button data-mode="${m.id}" class="mode-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all ${active ? 'btn-teal border-[#64B8BC] shadow-sm' : 'bg-white border-slate-200 text-slate-700 hover:bg-[#EEF8F8]'}">${m.label}</button>`;
+      }).join('');
+      document.querySelectorAll('.mode-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeMode = btn.dataset.mode;
+          if (calc.onModeChange) calc.onModeChange(state.activeMode, state.inputValues);
+          renderModes(calc);
+          renderInputs(calc);
+          evaluateCalculator(calc);
+        });
+      });
+    }
+
+    function renderInputs(calc) {
+      $('calc-inputs').innerHTML = calc.inputs.map(inp => {
+        const val = state.inputValues[inp.id];
+        if (inp.type === 'select') {
+          const opts = inp.options.map(o => `<option value="${o.value}" ${String(val) === String(o.value) ? 'selected' : ''}>${o.label}</option>`).join('');
+          return `
+            <div>
+              <label for="inp-${inp.id}" class="block text-xs sm:text-sm font-semibold text-[#0F2430] mb-1.5">${inp.label}</label>
+              <select id="inp-${inp.id}" data-id="${inp.id}" class="calc-input w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm text-[#0F2430] focus:border-[#136F78] focus:ring-2 focus:ring-[#85CED1]/40 focus:outline-none">
+                ${opts}
+              </select>
+            </div>
+          `;
+        }
+        return `
+          <div>
+            <label for="inp-${inp.id}" class="block text-xs sm:text-sm font-semibold text-[#0F2430] mb-1.5">${inp.label}</label>
+            <input
+              id="inp-${inp.id}"
+              data-id="${inp.id}"
+              type="number"
+              value="${val}"
+              step="${inp.step ?? 'any'}"
+              ${inp.min !== undefined ? `min="${inp.min}"` : ''}
+              ${inp.max !== undefined ? `max="${inp.max}"` : ''}
+              class="calc-input w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-mono-num text-[#0F2430] focus:border-[#136F78] focus:ring-2 focus:ring-[#85CED1]/40 focus:outline-none"
+            />
+          </div>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.calc-input').forEach(el => {
+        const eventName = el.tagName === 'SELECT' ? 'change' : 'input';
+        el.addEventListener(eventName, () => {
+          const raw = el.value;
+          const inpDef = calc.inputs.find(i => i.id === el.dataset.id);
+          state.inputValues[el.dataset.id] = inpDef.type === 'number' ? (raw === '' ? NaN : Number(raw)) : raw;
+          evaluateCalculator(calc);
+        });
+      });
+    }
+
+    function evaluateCalculator(calc) {
+      // Check NaN
+      const hasNaN = calc.inputs.some(i => i.type === 'number' && Number.isNaN(state.inputValues[i.id]));
+      const res = hasNaN
+        ? { error: 'กรุณากรอกตัวเลขให้ครบทุกช่อง' }
+        : calc.compute(state.activeMode, state.inputValues);
+
+      if (res.error) {
+        $('validation-banner').classList.remove('hidden');
+        $('validation-msg').textContent = res.error;
+        $('primary-result-value').textContent = '—';
+        $('primary-result-sub').textContent = 'รอข้อมูลที่ถูกต้องเพื่อคำนวณผลลัพธ์';
+        $('result-status-pill').textContent = 'ตรวจสอบข้อมูล';
+        $('result-status-pill').className = 'px-3 py-1 rounded-full text-xs font-bold bg-red-100 text-red-700';
+        $('intermediate-metrics').innerHTML = '';
+        $('result-extra-visual').innerHTML = '';
+        return;
+      }
+
+      $('validation-banner').classList.add('hidden');
+      $('primary-result-value').textContent = res.primary;
+      $('primary-result-sub').textContent = res.sub;
+      $('result-extra-visual').innerHTML = res.extraHtml || '';
+
+      const pillClass = res.status === 'pass'
+        ? 'bg-emerald-100 text-emerald-800'
+        : (res.status === 'warn' ? 'bg-amber-100 text-amber-800' : 'bg-red-100 text-red-800');
+      $('result-status-pill').className = `px-3 py-1 rounded-full text-xs font-bold ${pillClass}`;
+      $('result-status-pill').textContent = res.statusText;
+
+      $('intermediate-metrics').innerHTML = res.metrics.map(m => `
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="text-[11px] text-slate-500 font-medium">${m.label}</div>
+          <div class="text-sm sm:text-base font-bold text-[#0F2430] font-mono-num mt-0.5">${m.value}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderStaticDetails(calc) {
+      $('formula-box').textContent = calc.formula;
+      $('symbols-list').innerHTML = calc.symbols.map(s => `<li class="flex items-start gap-2"><span class="text-[#136F78] font-bold">•</span><span>${s}</span></li>`).join('');
+      $('example-desc').textContent = calc.example.desc;
+      $('example-table-body').innerHTML = calc.example.rows.map(r => `
+        <tr>
+          <td class="p-2 border border-slate-200 text-slate-700">${r[0]}</td>
+          <td class="p-2 border border-slate-200 text-right font-mono-num font-semibold text-[#0F2430]">${r[1]}</td>
+        </tr>
+      `).join('');
+
+      $('related-tools-grid').innerHTML = calc.nextTools.map(tid => {
+        const t = CALCULATORS.find(c => c.id === tid);
+        if (!t) return '';
+        return `
+          <button data-next-id="${t.id}" class="next-tool-btn text-left p-3.5 rounded-xl border border-slate-200 hover:border-[#85CED1] hover:bg-[#EEF8F8] transition-all">
+            <div class="text-[11px] font-semibold text-[#136F78] mb-1">${t.stdRef}</div>
+            <div class="font-bold text-sm text-[#0F2430]">${t.title}</div>
+          </button>
+        `;
+      }).join('');
+      document.querySelectorAll('.next-tool-btn').forEach(btn => {
+        btn.addEventListener('click', () => openCalculator(btn.dataset.nextId));
+      });
+
+      $('assumptions-list').innerHTML = calc.assumptions.map(a => `<li>${a}</li>`).join('');
+    }
+
+    function copyText(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast(successMsg);
+    }
+
+    // Event Listeners
+    $('global-search').addEventListener('input', (e) => {
+      state.search = e.target.value;
+      $('clear-search-btn').classList.toggle('hidden', !state.search);
+      renderDirectory();
+    });
+
+    $('clear-search-btn').addEventListener('click', () => {
+      state.search = '';
+      $('global-search').value = '';
+      $('clear-search-btn').classList.add('hidden');
+      renderDirectory();
+    });
+
+    $('reset-filter-btn').addEventListener('click', () => {
+      state.search = '';
+      state.activeCategory = 'all';
+      $('global-search').value = '';
+      $('clear-search-btn').classList.add('hidden');
+      renderDirectory();
+    });
+
+    const goHome = () => {
+      $('calculator-view').classList.add('hidden');
+      $('directory-view').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    $('nav-home-btn').addEventListener('click', goHome);
+    $('nav-all-tools-btn').addEventListener('click', goHome);
+    $('back-to-tools-btn').addEventListener('click', goHome);
+
+    $('btn-copy-result').addEventListener('click', () => {
+      const calc = CALCULATORS.find(c => c.id === state.activeCalcId);
+      const val = $('primary-result-value').textContent;
+      const sub = $('primary-result-sub').textContent;
+      const text = `[${calc.title} | ${calc.stdRef}]\nผลลัพธ์: ${val}\nรายละเอียด: ${sub}`;
+      copyText(text, 'คัดลอกผลลัพธ์พร้อมอ้างอิง วสท. 2564 แล้ว');
+    });
+
+    $('btn-print-pdf').addEventListener('click', () => window.print());
+
+    $('btn-embed').addEventListener('click', () => {
+      const calc = CALCULATORS.find(c => c.id === state.activeCalcId);
+      $('embed-code-text').value = `<iframe src="https://thai-electrical-tools.local/#${calc.id}" width="100%" height="680" style="border:1px solid #85CED1;border-radius:12px;" title="${calc.title}"></iframe>`;
+      $('embed-modal').classList.remove('hidden');
+    });
+
+    $('close-embed-btn').addEventListener('click', () => $('embed-modal').classList.add('hidden'));
+    $('copy-embed-btn').addEventListener('click', () => {
+      copyText($('embed-code-text').value, 'คัดลอกโค้ด Embed แล้ว');
+      $('embed-modal').classList.add('hidden');
+    });
+
+    // Init
+    renderDirectory();
+  </script>
+</body>
+</html>
